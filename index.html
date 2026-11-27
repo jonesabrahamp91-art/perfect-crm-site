@@ -198,7 +198,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 </div></section>
 
 <section class="band" id="pricing"><div class="in">
- <div class="sh"><h2>Simple pricing, launch prices for early customers</h2><p>Prices exclude 18% GST. WhatsApp message charges are billed by Meta directly to your own Meta account — we add no markup.</p></div>
+ <div class="sh"><h2>Simple pricing, launch prices for early customers</h2><p>WhatsApp message charges are billed by Meta directly to your own Meta account — we add no markup.</p></div>
  <div class="seg" role="group" aria-label="Billing cycle"><button type="button" data-c="m" aria-pressed="true">Monthly</button><button type="button" data-c="y" aria-pressed="false">Yearly · 2 months free</button></div><span class="offer">Launch price kept for 12 months</span>
  <div class="plans" id="plans"></div>
  <p class="note">Every plan starts with a 14-day free trial with all features, no card needed. Cancel any time; your plan stays active until the end of the paid period.</p>
@@ -214,7 +214,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
     <tr><td>Service</td><td>Your replies when a customer messages you</td><td class="r">First 1,000/month free per number, then ₹0.115</td></tr>
     <tr><td>Messages customers send you</td><td>Enquiries, replies</td><td class="r">Free</td></tr>
    </tbody></table></div>
-  <p class="src">Meta's India rates effective 1 October 2026, before 18% GST. Meta can change its rates; utility and authentication get volume discounts at high volumes. Example: 2,000 marketing messages ≈ ₹1,726 + GST, paid to Meta.</p>
+  <p class="src">Meta's India rates effective 1 October 2026, before Meta's taxes. Meta can change its rates; utility and authentication get volume discounts at high volumes. Example: 2,000 marketing messages ≈ ₹1,726, paid to Meta.</p>
  </div>
 </div></section>
 
@@ -255,7 +255,7 @@ const P=[
 const rs=n=>"₹"+n.toLocaleString("en-IN");
 const el=document.getElementById("plans");let c="m";
 function draw(){el.innerHTML=P.map(p=>{const[a,s]=p[c];return `<article class="pl${p.pop?" pop":""}"><div class="top"><h3>${p.n}</h3>${p.pop?'<span class="badge">Most popular</span>':""}</div><p class="d">${p.d}</p>
- <div class="amt">${rs(a)}<small> / ${c==="m"?"month":"year"}</small></div><p class="was"><s>${rs(s)}</s> after launch · + GST</p>
+ <div class="amt">${rs(a)}<small> / ${c==="m"?"month":"year"}</small></div><p class="was"><s>${rs(s)}</s> after launch</p>
  <ul>${p.f.map(([t,on])=>`<li class="${on?"":"no"}">${t}</li>`).join("")}</ul><div class="sp"></div>
  <a class="btn ${p.pop?"b":"b"}" href="mailto:support@topinformer.in?subject=Perfect%20CRM%20${p.n}%20plan">Start with ${p.n}</a></article>`}).join("")}
 document.querySelector(".seg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;c=b.dataset.c;document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));draw()});
